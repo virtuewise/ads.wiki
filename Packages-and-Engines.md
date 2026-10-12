@@ -7,7 +7,7 @@ based on the current source size and intent — see [Roadmap & Status](Roadmap) 
 
 | Package | Role | Maturity |
 |---|---|---|
-| `@printsync/shared` | Central creative schemas & types: brand, creative, campaign, asset, brand-context, creative-genome. Exports `DEFAULT_THRESHOLDS`. | Mature |
+| `@printsync/shared` | Central creative schemas & types: brand, creative, campaign, asset, brand-context, creative-genome. Exports `DEFAULT_THRESHOLDS` and `getScoreStatus()`. | Mature |
 | `@printsync/common` | Deterministic production schemas (Zod): `CreativeBrief`, `Script`, `Storyboard`, `Shot`, `ProductionPlan`, `SceneGraph`, `VisualGrammar`, plus `validateProductionPlan`. | Mature |
 | `@printsync/creative-engine` | The intelligence layer: `CreativeDirector`, `CreativeJudge`, V2 judge, anti-generic (v1/v2), story grammar, metaphors, seeds, diversity, rework, brief generator, daily-V2 orchestration, inlined campaign functions. | Mature (largest package) |
 | `@printsync/brand-engine` | Brand brain and memory: loads `brand/printsync` JSON and campaign history. | Implemented |

@@ -29,9 +29,9 @@ still planned. It maps the phases from `README.md` to the current code.
 - [x] Anti-generic system (`checkAntiGeneric`, `analyzeAntiGeneric`, suggestions)
 - [x] Creative history (`CreativeHistoryEntry`, daily memory save)
 - [x] Diversity analysis + rework + brief generation
-
-⚠️ Known inconsistency: documented score thresholds (REJECT/REWORK/APPROVE/SIGNATURE) differ from
-`DEFAULT_THRESHOLDS` in code. See [Creative System](Creative-System#score-thresholds-).
+- [x] Score thresholds unified: `DEFAULT_THRESHOLDS` + `getScoreStatus` in `@printsync/shared` are
+      the single source of truth, and both judges resolve status through them. See
+      [Creative System](Creative-System#score-thresholds).
 
 ## Phase 3 — Design Engine / Production planning 🟡
 
@@ -119,5 +119,4 @@ pnpm test
 2. Populate the empty `ProductionPlan` sections (assets, typography, motion, vfx, audio, edit, qa,
    output) and transition `productionStatus` to `COMPLETE`.
 3. Wire `creative-engine` selection into `production-orchestrator` (two brief types must be bridged).
-4. Reconcile score thresholds between docs and code.
-5. Implement the Motion and QA engines, then real export.
+4. Implement the Motion and QA engines, then real export.

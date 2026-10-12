@@ -50,34 +50,48 @@ Supported narrative structures (`NarrativeStructure`):
 `generateStoryGrammar(...)` expands a structure into timed `StoryBeat`s; `getAllStoryTemplates()` and
 `getStructuresByComplexity()` query the catalogue.
 
-## Score thresholds ⚠️
+## Score thresholds
 
-The docs (`README.md`, `docs/CREATIVE.md`, `docs/BRAND.md`) describe:
+The scoring rubric is defined once in `@printsync/shared`
+(`packages/shared/src/schemas/creative.ts`) and applied everywhere through
+`getScoreStatus(total, thresholds)`:
 
 | Score | Status |
 |---|---|
 | < 70 | REJECT |
 | 70–79 | REWORK |
 | 80–89 | APPROVE |
-| 90–100 | SIGNATURE CONCEPT |
-
-**Code currently disagrees.** `DEFAULT_THRESHOLDS` in `packages/shared/src/schemas/creative.ts` is:
+| 90–100 | SIGNATURE |
 
 ```typescript
-{ reject: 70, rework: 80, approve: 90, signature: 95 }
+// packages/shared/src/schemas/creative.ts
+export const DEFAULT_THRESHOLDS: CreativeScoreThresholds = {
+  reject: 70,
+  rework: 70,
+  approve: 80,
+  signature: 90,
+};
+
+export function getScoreStatus(total, thresholds = DEFAULT_THRESHOLDS) {
+  if (total >= thresholds.signature) return 'SIGNATURE';
+  if (total >= thresholds.approve) return 'APPROVE';
+  if (total >= thresholds.rework) return 'REWORK';
+  return 'REJECT';
+}
 ```
 
-and `CreativeJudge.determineStatus` uses those values, i.e.:
+These bands are the **single source of truth**. Both judges resolve status through
+`getScoreStatus`, so V1 and V2 can no longer drift:
 
-| Score | Status |
-|---|---|
-| ≥ 95 | SIGNATURE |
-| ≥ 90 | APPROVE |
-| ≥ 80 | REWORK |
-| < 80 | REJECT |
+- `CreativeJudge` (V1) calls `getScoreStatus(total, this.thresholds)`.
+- `judgeConceptV2` (V2) reads the same `DEFAULT_THRESHOLDS` values, then applies its
+  extra hard gates (and the competitor test for SIGNATURE) on top.
+- `reworkConcept` uses `DEFAULT_THRESHOLDS.rework` for its rejection check.
 
-`judge-v2.ts` applies its own status logic. Treat the **code** as the source of truth and reconcile
-the docs/thresholds when you touch scoring.
+`reject` equals `rework` (70) because the bands are contiguous — it is the exclusive
+upper bound of the REJECT band and is kept explicit for readability. To change the
+rubric, edit `DEFAULT_THRESHOLDS` only; do not reintroduce literal thresholds in the
+judges.
 
 ## Creative modes
 

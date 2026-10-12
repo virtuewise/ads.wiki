@@ -26,8 +26,12 @@ import type {
   ReworkResult, AntiGenericReport, JudgeVerdict, EnhancedCreativeBrief,
 } from '@printsync/shared';
 
-import { DEFAULT_THRESHOLDS } from '@printsync/shared';
+import { DEFAULT_THRESHOLDS, getScoreStatus } from '@printsync/shared';
 ```
+
+`getScoreStatus(total, thresholds?)` maps a 0–100 score to
+`REJECT | REWORK | APPROVE | SIGNATURE` using `DEFAULT_THRESHOLDS`; it is the single
+place the score bands are evaluated.
 
 The creative `CreativeBrief` (used by the CLI path):
 
