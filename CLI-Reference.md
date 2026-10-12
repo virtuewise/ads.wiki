@@ -93,7 +93,7 @@ pnpm film:create --duration 30 --style cinematic
 
 ### `poster:create`
 
-Create a poster.
+Create a motion-designed poster — an animated key visual whose still frames are exported for print.
 
 ```bash
 pnpm poster:create --size A2 --title "BIG IDEAS"
@@ -106,7 +106,7 @@ pnpm poster:create --size A2 --title "BIG IDEAS"
 
 ### `social:create`
 
-Create social media content.
+Create animated social/story content (motion-designed, never a static image).
 
 ```bash
 pnpm social:create --platform instagram --format 1:1

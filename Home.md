@@ -31,6 +31,11 @@ BUSINESS OBJECTIVE
 **Engineering principle:** *AI generates ingredients. Code controls the composition.
 Deterministic rendering controls the final product.*
 
+**Motion-First principle:** *Everything is motion-designed.* A poster is an animated key visual
+(with still frames exported for print); stories and social posts are animated short-form motion.
+There are no standalone static deliverables — see [Creative System](Creative-System) and the
+[Roadmap](Roadmap).
+
 ---
 
 ## Start here

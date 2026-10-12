@@ -37,7 +37,7 @@ Single-file packages that currently expose minimal or placeholder logic:
 |---|---|
 | `@printsync/motion-engine` | Motion primitives: kinetic typography, print objects, technical graphics, transitions, VFX |
 | `@printsync/video-engine` | Footage analysis, AI video shots, editing, composition |
-| `@printsync/image-engine` | Image generation and design |
+| `@printsync/image-engine` | Image generation and design — produces still keyframes / frame plates for motion-designed pieces (no standalone static output). |
 | `@printsync/typography-engine` | Kinetic typography |
 | `@printsync/infographic-engine` | Data visualisation |
 | `@printsync/asset-engine` | Asset intelligence and registry |

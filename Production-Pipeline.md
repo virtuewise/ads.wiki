@@ -32,6 +32,11 @@ console.log(plan.productionStatus); // "PLANNING"
 The assembled `ProductionPlan` includes empty slots for the not-yet-wired sections: `assets`,
 `typography`, `motion`, `vfx`, `audio`, `edit`, `qa`, `output`.
 
+> **Motion-First:** the pipeline is a motion-design pipeline. Posters, social formats, typography,
+> infographics, brand layouts, and the logo system are animated/motion deliverables; `image-engine`
+> generates still keyframes/plates, and `motion-engine` animates them. There is no standalone
+> static output.
+
 ## Brief shape (production layer)
 
 From `@printsync/common` (`CreativeBriefSchema`):

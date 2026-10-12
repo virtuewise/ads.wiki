@@ -12,6 +12,8 @@ read brand files directly.
   transform ideas into tangible brand experiences.
 - **Visual principle:** Ideas becoming physical impact.
 - **Motion principle:** Precision in motion.
+- **Studio motion rule:** everything Virtue Studio produces is motion-designed — a poster is an
+  animated key visual (still frames ship for print); stories and social posts are animated.
 - **Creative rule:** **Never look generic.**
 
 ## Personality

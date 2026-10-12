@@ -40,12 +40,16 @@ The deterministic planning pipeline is wired and validated, but most stages retu
 - [x] Orchestrator (`buildProductionPlan`) with Zod validation
 - [x] Production schemas (`@printsync/common`)
 - [x] Subject, story, visual-grammar, script, storyboard, shot, scene-graph engines (deterministic)
-- [ ] Poster generation
-- [ ] Social formats
-- [ ] Typography execution
-- [ ] Infographics
-- [ ] Brand layouts
-- [ ] Logo system
+- [ ] Motion poster generation — animated master, still keyframes exported for print
+- [ ] Animated social / story formats
+- [ ] Motion typography execution (kinetic type)
+- [ ] Motion infographics — animated data storytelling
+- [ ] Motion brand layouts
+- [ ] Motion logo system
+
+> **Motion-First:** Phase 3 is motion design, not static design. Posters, social formats,
+> typography, infographics, brand layouts, and the logo system are all produced as animated/motion
+> pieces; still frames (`image-engine`) are only exported where a physical deliverable requires them.
 
 See [Production Pipeline](Production-Pipeline) for the exact stage-by-stage state.
 

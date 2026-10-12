@@ -100,6 +100,11 @@ The registry `CREATIVE_MODES` in `packages/creative-engine/src/modes.ts` defines
 pace, territories, typical duration, formats, and capability flags (`requires_voice`,
 `requires_footage`, `requires_3d`, `requires_vfx`).
 
+**Every mode is motion-first.** Even the modes that historically read as "static" — `SOCIAL_POST`,
+`SOCIAL_CAROUSEL`, `POSTER`, `INFOGRAPHIC` — are motion-designed: they carry a non-zero
+`typical_duration_seconds` for their animated master, and still keyframes are only exported where
+a print/physical deliverable requires them.
+
 The 26 modes: `CINEMATIC_BRAND_FILM`, `TYPOGRAPHIC_FILM`, `PRODUCT_AD`, `SERVICE_AD`, `SOCIAL_POST`,
 `SOCIAL_CAROUSEL`, `POSTER`, `MOTION_POSTER`, `INFOGRAPHIC`, `EDUCATIONAL_AD`, `SALES_AD`,
 `CORPORATE_AD`, `HUMOR_AD`, `DETECTIVE_AD`, `STORY_AD`, `TRANSFORMATION_AD`, `BEFORE_AFTER`,
