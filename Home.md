@@ -1,12 +1,14 @@
-# PrintSync Creative OS — Wiki
+# Virtue Studio — Wiki
 
-> **Your Vision. Our Precision.**
+> **Premium visual storytelling, motion graphics, and cinematic advertising solutions that transform
+> ideas into compelling brand experiences.**
 >
 > A persistent, brand-aware advertising engine that can ideate, strategize, write, design,
-> generate, animate, edit, critique, adapt, archive, and continuously improve PrintSync advertising.
+> generate, animate, edit, critique, adapt, archive, and continuously improve Virtue Studio advertising.
 
-This wiki documents the `printsync-ads` repository (also referred to as **Virtue Studio** and the
-**PrintSync Creative OS**). It is written for anyone building, extending, or operating the system.
+This wiki documents the `printsync-ads` repository — **Virtue Studio**, a TypeScript monorepo that
+produces advertising for the **PrintSync** brand. It is written for anyone building, extending, or
+operating the system.
 
 ---
 
@@ -70,4 +72,4 @@ See [Roadmap & Status](Roadmap) for the honest per-area breakdown.
 - Source of truth for schemas: `@printsync/shared` and `@printsync/common`
 - Source of truth for creative modes: `packages/creative-engine/src/modes.ts`
 
-Footer — © 2026 PrintSync / Virtue Studio. Private — PrintSync Creative Operating System.
+Footer — © 2026 Virtue Studio. Private.

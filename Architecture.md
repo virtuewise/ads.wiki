@@ -2,7 +2,7 @@
 
 ## System overview
 
-The PrintSync Creative OS is a modular, brand-aware advertising engine built as a monorepo. It
+Virtue Studio is a modular, brand-aware advertising engine built as a monorepo. It
 separates concerns into independent **engines** that can evolve independently and are wired together
 by an **orchestrator**.
 
@@ -18,7 +18,7 @@ There are two schema layers and two notable code paths:
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│                     PRINTSYNC CREATIVE OS                        │
+│                          VIRTUE STUDIO                           │
 ├─────────────────────────────────────────────────────────────────┤
 │  CREATIVE DIRECTOR → CREATIVE JUDGE → CAMPAIGN ENGINE            │
 │        │                  │                 │                    │
@@ -97,12 +97,12 @@ The orchestrator accepts a `seed` for determinism and a `validate` flag (default
 7. **Type safety** — TypeScript across the system; Zod for runtime validation.
 8. **Testability** — every engine is testable in isolation (Vitest at the root).
 
-## Naming note
+## Naming
 
-The repository, docs, and packages use three names that refer to the same thing:
+- **Virtue Studio** — the product documented here: a persistent, brand-aware advertising engine.
+- **PrintSync** — the brand Virtue Studio produces advertising for. Its rules live in
+  `brand/printsync/` and are documented on the [Brand](Brand) page.
+- `printsync-ads` — the npm package name of this monorepo and the scope of its packages
+  (`@printsync/*`). The scope predates the Virtue Studio name.
 
-- `printsync-ads` — the npm package name of the monorepo root.
-- **PrintSync Creative OS** — the system/brand used throughout the code and docs.
-- **Virtue Studio** — the name used in the top-level `README.md` and repository badges.
-
-Treat them as aliases. See [Roadmap & Status](Roadmap) for implementation status per area.
+See [Brand](Brand) for the brand, and [Roadmap & Status](Roadmap) for implementation status per area.

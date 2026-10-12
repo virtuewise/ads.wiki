@@ -1,1 +1,1 @@
-PrintSync Creative OS — *Your Vision. Our Precision.* Private — PrintSync Creative Operating System.
+Virtue Studio — Premium visual storytelling, motion graphics, and cinematic advertising. Private.

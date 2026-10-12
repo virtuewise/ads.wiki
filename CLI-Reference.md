@@ -132,11 +132,15 @@ pnpm creative:judge --file concepts/my-concept.json
 
 ## Banner
 
-Every invocation prints the CLI banner before parsing:
+Every invocation prints a banner before parsing:
 
 ```
-PRINTSYNC CREATIVE OS
-Precision in motion. Ideas becoming physical impact.
+VIRTUE STUDIO
+Premium visual storytelling. Precision in motion.
 ```
+
+> Note: the string currently hard-coded in `packages/cli/src/index.ts` still reads
+> `PRINTSYNC CREATIVE OS` / `Precision in motion. Ideas becoming physical impact.` The banner
+> predates the Virtue Studio name and should be updated.
 
 See [Creative System](Creative-System) for what the judge and engines actually do.

@@ -1,4 +1,4 @@
-### PrintSync Creative OS
+### Virtue Studio
 
 **Overview**
 - [Home](Home)
