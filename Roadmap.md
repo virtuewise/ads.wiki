@@ -53,29 +53,43 @@ The deterministic planning pipeline is wired and validated, but most stages retu
 
 See [Production Pipeline](Production-Pipeline) for the exact stage-by-stage state.
 
-## Phase 4 — Motion Engine ⬜ / 🟡
+## Phase 4 — Motion Engine ✅ (substantially implemented)
 
-- [ ] Remotion integration into the production pipeline (the renderer app exists separately)
-- [ ] Motion primitives
-- [ ] Kinetic typography execution
-- [ ] Print objects
-- [ ] Technical graphics
+- [x] Remotion renderer with React Three Fiber / Three.js 3D compositions (`apps/renderer`)
+- [x] Render-input bridge from the orchestrator to the renderer (`buildRenderInputs`)
+- [x] Motion primitives — the camera vocabulary, resolved camera plans, and the `CameraRig`
+- [x] Print objects — the millimetre-exact `PRINT_ITEMS` catalogue with procedural printed artwork
+- [x] Spec-driven animation library — eight frame-addressable print-object animations
+- [x] Technical graphics — TSRGD road signage and real out-of-home formats
+- [x] A generated, deterministic 3D city (`PrintSyncLivingCity`)
+- [x] Cinematic shot list — a travelling pass plus hard-cut close-ups on the shopfront, a digital
+      screen and a safety sign (`showcase`), driven by the same camera vocabulary as the product films
+- [x] Traffic and public realm — real-dimension vehicles and street furniture, all frame-addressable
+- [x] Trading shopfronts, with printed fascia, window vinyl, awning, A-board and branded interiors
+- [x] Image-based lighting from real CC0 HDRI skies (`apps/renderer/public/hdri`)
+- [ ] Kinetic typography execution (the `MotionEngine.createKineticType` stub is unimplemented)
 - [ ] Transitions
 - [ ] VFX
 
-`packages/motion-engine` and `packages/typography-engine` exist as single-file, minimal packages.
+`packages/motion-engine` is now a real engine (see [Motion & Renderer](Motion-and-Renderer));
+`packages/typography-engine` is still minimal.
 
-## Phase 5 — Video Engine ⬜ / 🟡
+## Phase 5 — Video Engine 🟡 (core pipeline implemented)
 
+- [x] Programmatic motion rendering core (Remotion, headless export, audio-reactive signature film)
+- [x] Enterprise render plan — shard a film into resumable worker jobs (`@printsync/render-farm`)
+- [x] Remotion Lambda path and FFmpeg delivery/stitch/mux commands (see
+      [Enterprise Rendering](Enterprise-Rendering))
 - [ ] Footage analysis
 - [ ] AI video shots
 - [ ] Editing
-- [ ] Sound design
+- [ ] Sound design (an `analyzeFrequencyBands` primitive exists in `@printsync/audio-engine`)
 - [ ] Voiceover
 - [ ] Music
 
 `packages/video-engine`, `image-engine`, `audio-engine`, `asset-engine`, `export-engine`,
-`infographic-engine` exist as minimal packages.
+`infographic-engine` remain minimal packages; the working video path today is the
+Remotion renderer, not `video-engine`.
 
 ## Phase 6 — QA Engine ⬜ / 🟡
 
@@ -123,4 +137,5 @@ pnpm test
 2. Populate the empty `ProductionPlan` sections (assets, typography, motion, vfx, audio, edit, qa,
    output) and transition `productionStatus` to `COMPLETE`.
 3. Wire `creative-engine` selection into `production-orchestrator` (two brief types must be bridged).
-4. Implement the Motion and QA engines, then real export.
+4. Implement QA engine, then real export.
+5. Kinetic typography, transitions, VFX in the motion engine.
